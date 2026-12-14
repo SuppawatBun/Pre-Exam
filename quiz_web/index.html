@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบวิทยาศาสตร์ ป.2 หน่วยที่ 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 ข้อสอบวิทยาศาสตร์ ป.2 หน่วยที่ 4</h1>
+            <p class="subtitle">แสงในชีวิตประจำวัน · ชีวิตพืช</p>
+        </header>
+
+        <main id="main-content">
+            <!-- Home Screen -->
+            <div id="home-screen" class="screen active">
+                <div class="welcome-box">
+                    <h2>📚 เลือกบทที่ต้องการทำข้อสอบ</h2>
+                    <p>แต่ละบทมี 50 ข้อ ตัวเลือก 4 ข้อ พร้อมเฉลยและคำอธิบายละเอียด</p>
+                </div>
+
+                <div class="subject-cards">
+                    <div class="subject-card light" onclick="startExam('light')">
+                        <div class="card-icon">💡</div>
+                        <h3>แสงในชีวิตประจำวัน</h3>
+                        <p>แสงและการมองเห็น, การเคลื่อนที่ของแสง, การป้องกันอันตราย</p>
+                        <span class="question-count">50 ข้อ</span>
+                    </div>
+
+                    <div class="subject-card plant" onclick="startExam('plant')">
+                        <div class="card-icon">🌸</div>
+                        <h3>ชีวิตพืช</h3>
+                        <p>ปัจจัยการดำรงชีวิตของพืช, ส่วนประกอบและหน้าที่ของดอก</p>
+                        <span class="question-count">50 ข้อ</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>📌 คำแนะนำ</h4>
+                    <ul>
+                        <li>อ่านโจทย์ให้เข้าใจก่อนเลือกคำตอบ</li>
+                        <li>คลิกที่ตัวเลือกเพื่อเลือกคำตอบ สามารถเปลี่ยนคำตอบได้ก่อนส่ง</li>
+                        <li>กดปุ่ม "ส่งคำตอบ" เมื่อทำเสร็จแล้ว</li>
+                        <li>ดูเฉลยพร้อมคำอธิบายละเอียดได้หลังส่งคำตอบ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="screen">
+                <div class="exam-header">
+                    <div class="exam-info">
+                        <span id="subject-title" class="subject-badge">วิชา</span>
+                        <span id="progress-text">ข้อ 1/50</span>
+                    </div>
+                    <div class="timer" id="timer">⏱️ 00:00</div>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+
+                <div id="question-container" class="question-container"></div>
+
+                <div class="navigation-buttons">
+                    <button id="prev-btn" class="nav-btn" onclick="prevQuestion()">◀ ข้อก่อนหน้า</button>
+                    <div class="question-dots" id="question-dots"></div>
+                    <button id="next-btn" class="nav-btn" onclick="nextQuestion()">ข้อถัดไป ▶</button>
+                </div>
+
+                <button id="submit-btn" class="submit-btn" onclick="submitExam()">📝 ส่งคำตอบ</button>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen">
+                <div class="result-box">
+                    <h2 id="result-title">🎉 ทำข้อสอบเสร็จแล้ว!</h2>
+                    <div class="score-circle" id="score-circle">
+                        <span id="score-number">0</span>
+                        <span class="score-total">/50</span>
+                    </div>
+                    <p id="score-percent" class="score-percent">0%</p>
+                    <p id="score-message" class="score-message"></p>
+                    <p id="time-spent" class="time-spent"></p>
+                </div>
+
+                <div class="result-actions">
+                    <button class="action-btn review" onclick="reviewAnswers()">📋 ดูเฉลย</button>
+                    <button class="action-btn retry" onclick="retryExam()">🔄 ทำใหม่</button>
+                    <button class="action-btn home" onclick="goHome()">🏠 กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Review Screen -->
+            <div id="review-screen" class="screen">
+                <div class="review-header">
+                    <h2>📋 เฉลยข้อสอบ</h2>
+                    <button class="back-btn" onclick="backToResult()">← กลับ</button>
+                </div>
+                <div id="review-container" class="review-container"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 ข้อสอบวิทยาศาสตร์ ป.2 หน่วยที่ 4 | สร้างเพื่อการศึกษา</p>
+        </footer>
+    </div>
+
+    <script src="questions-light.js"></script>
+    <script src="questions-plant.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
